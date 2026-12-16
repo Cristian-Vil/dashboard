@@ -9,10 +9,11 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="config.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&display=swap">
 <style>
-/* ===== Dashboard personal · Núcleo v2.0 · página propia · Estilo H2 "Cristal verde elegante" ===== */
+/* ===== Dashboard personal · v2.1 · Núcleo + Correo + Calendario · Estilo H2 "Cristal verde elegante" ===== */
 :root{
   --tx:#0f2219;--mu:#4a6157;--ac:#1f5c3f;--ac2:#2b8a6e;--az:#1f6fa8;--ln:rgba(31,92,63,.09);
   --grad:linear-gradient(120deg,#1f5c3f,#2b8a6e 55%,#1f6fa8);
@@ -66,6 +67,67 @@ button{font:inherit;color:inherit}
 .bar{height:6px;border-radius:8px;background:rgba(31,92,63,.08);margin:6px 0 10px}
 .bar i{display:block;height:6px;border-radius:8px;background:linear-gradient(90deg,#1f5c3f,#2fa37a,#4fa8d8)}
 .meta{font-size:13px}
+
+/* elementos con clic */
+.clic{cursor:pointer;transition:background .2s}.clic:hover{background:rgba(255,255,255,.6)}
+a.row{color:inherit;text-decoration:none}
+a.pri,a.sec{text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+a.sec{color:var(--tx)}
+.card h2 .mini{font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+
+/* ===== Pestaña Correo ===== */
+.resumen{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.cifras{display:flex;gap:30px}
+.cifras div{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}
+.cifras b{display:block;font-family:Fraunces,Georgia,serif;font-weight:500;font-size:36px;letter-spacing:0;text-transform:none;color:var(--tx);line-height:1.1}
+.botones{display:flex;gap:8px;flex-wrap:wrap}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 2px}
+.chips button{border:1px solid rgba(43,138,110,.25);background:rgba(255,255,255,.7);border-radius:99px;font-size:12px;font-weight:600;padding:7px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:34px}
+.chips button.on{background:var(--grad);color:#fff;border-color:transparent}
+.buscar{display:flex;gap:8px;margin-top:12px}
+.buscar input{flex:1;min-height:42px;border-radius:99px;border:1px solid rgba(43,138,110,.25);background:rgba(255,255,255,.8);padding:0 16px;font:inherit;font-size:14px}
+.dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px;align-items:start;margin-top:18px}
+.mail{display:flex;gap:12px;padding:12px 10px;border-radius:16px;align-items:flex-start}
+.mail+.mail{border-top:1px solid var(--ln)}
+.mail .av{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;font-size:14px;color:#fff;background:var(--grad)}
+.mail .cu{flex:1;min-width:0}
+.mail .l1{display:flex;gap:8px;align-items:baseline}
+.mail .l1 span{font-size:13px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mail .l1 small{margin-left:auto;font-size:11px;color:var(--mu);white-space:nowrap}
+.mail .as{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}
+.mail .ex{font-size:12px;color:var(--mu);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;margin-top:2px;line-height:1.45}
+.mail.nl .l1 span,.mail.nl .as{font-weight:700}
+.mail.nl .av{box-shadow:0 0 0 3px rgba(43,138,110,.25)}
+.mail.sel{background:linear-gradient(90deg,rgba(31,92,63,.10),rgba(31,111,168,.06));box-shadow:inset 3px 0 0 #2b8a6e}
+.star{color:#9a6a12}
+.lector h2{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:22px;line-height:1.3;display:block;margin-bottom:4px}
+.lector .msg{border-top:1px solid var(--ln);padding-top:12px;margin-top:12px}
+.lector .cab{display:flex;justify-content:space-between;gap:10px;font-size:13px;flex-wrap:wrap}
+.lector iframe{width:100%;height:58vh;border:0;border-radius:16px;background:#fff;margin-top:10px}
+.lector .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.lector .volver{display:none}
+
+/* ===== Pestaña Calendario ===== */
+.calmes{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:18px;align-items:start}
+.mesnav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.mesnav h2{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:28px;margin:0;display:block}
+.mesnav .bt{display:flex;gap:6px}
+.icono{width:40px;padding:0;display:grid;place-items:center;font-size:18px}
+.semana,.dias{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.semana{margin-top:14px;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);text-align:center}
+.dias{margin-top:6px}
+.dia{min-height:88px;border-radius:14px;padding:6px;border:0;background:rgba(255,255,255,.35);text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:3px;font:inherit;color:inherit;overflow:hidden;min-width:0}
+.dia:hover{background:rgba(255,255,255,.75)}
+.dia .n{font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;width:24px;height:24px;display:grid;place-items:center}
+.dia.fuera{opacity:.42}
+.dia.hoy .n{background:var(--grad);color:#fff;border-radius:99px}
+.dia.sel{background:#fff;box-shadow:inset 0 0 0 1.5px #2b8a6e}
+.ev{font-size:10.5px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:1px 5px;border-radius:6px;background:rgba(31,92,63,.07);border-left:3px solid var(--c,#2b8a6e)}
+.mas3{font-size:10px;color:var(--mu);padding-left:5px}
+.punto{width:9px;height:9px;border-radius:50%;display:inline-block;background:var(--c,#2b8a6e);flex:none;box-shadow:0 0 0 1.5px rgba(255,255,255,.8)}
+.dia .pts{display:none}
+.detalle h2{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:22px;display:block}
+.row .barra{width:4px;align-self:stretch;border-radius:4px;background:var(--c,#2b8a6e);flex:none}
 
 /* esqueleto de carga */
 .sk{height:12px;border-radius:8px;margin:12px 8px;background:linear-gradient(90deg,rgba(31,92,63,.06),rgba(31,92,63,.12),rgba(31,92,63,.06));background-size:200% 100%;animation:sk 1.4s infinite}
@@ -135,6 +197,17 @@ button{font:inherit;color:inherit}
   .mas button{flex:1 1 45%;min-height:46px;border-radius:18px;border:0;background:rgba(255,255,255,.6);font-weight:600;font-size:14px;cursor:pointer}
   .conf{right:12px;left:12px;width:auto;bottom:96px}
   .ajustes{left:auto;right:14px;top:14px;bottom:auto}
+  .dos,.calmes{grid-template-columns:1fr}
+  .cifras{gap:22px}.cifras b{font-size:30px}
+  .lector:not(.on){display:none}
+  .lector.on{position:fixed;inset:0;z-index:35;overflow:auto;border-radius:0;padding:18px 16px 40px;margin:0}
+  .lector .volver{display:inline-flex}
+  .lector iframe{height:64vh}
+  .dia{min-height:50px;padding:4px 2px;border-radius:10px;align-items:center}
+  .dia .ev,.dia .mas3{display:none}
+  .dia .pts{display:flex;gap:2px;flex-wrap:wrap;justify-content:center}
+  .dia .pts .punto{width:6px;height:6px;box-shadow:none}
+  .mesnav h2{font-size:24px}
 }
 </style>
 </head>
@@ -173,7 +246,7 @@ button{font:inherit;color:inherit}
     <div class="onda"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
     <h2 id="escTitulo">Le escucho, Ingeniero</h2>
     <p class="parcial" id="parcial">&nbsp;</p>
-    <p class="sug" id="sug">«Recuérdame llamar al mecánico mañana a las 10»<br>«Pagar el agua el viernes, 12 dólares» · «¿Qué tengo hoy?»</p>
+    <p class="sug" id="sug">«Recuérdame llamar al mecánico mañana a las 10»<br>«Pagar el agua el viernes, 12 dólares» · «¿Qué tengo mañana?»<br>«Revisa mi correo» · «Busca correos del banco»</p>
     <button type="button" class="sec" style="margin-top:12px" onclick="Voz.detener()">Cancelar</button>
   </div>
 </div>
@@ -203,11 +276,8 @@ button{font:inherit;color:inherit}
 </div>
 
 <script>
-/* ======================= CONFIGURACIÓN (pegar sus 2 datos) ======================= */
-const CONFIG = {
-  API_URL:   'https://script.google.com/macros/s/AKfycbx17kKlkYjJZcUjhsD46jLuZxiJxm6lHaalVErlOm-pGkgNcgALwxA8ImWa1eiPI8UFcw/exec',
-  CLIENT_ID: '1024091084709-prhdebe3qu53bk5glttm5o5upcaukb0c.apps.googleusercontent.com'
-};
+/* ======================= CONFIGURACIÓN: está en config.js (no se reemplaza al actualizar) ======================= */
+const CFG = window.CONFIG || {API_URL: '', CLIENT_ID: ''};
 
 /* ======================= DATOS GENERALES ======================= */
 const PESTANAS = [
@@ -273,8 +343,8 @@ const Habla = {
     this.voz = vs.find(v => /es-(US|MX|419|EC|CO)/i.test(v.lang) && /google/i.test(v.name))
             || vs.find(v => /google/i.test(v.name)) || vs[0] || null;
   },
-  decir(texto, alTerminar) {
-    if (!this.activa || !('speechSynthesis' in window)) { if (alTerminar) setTimeout(alTerminar, 150); return; }
+  decir(texto, alTerminar, forzar) {
+    if ((!this.activa && !forzar) || !('speechSynthesis' in window)) { if (alTerminar) setTimeout(alTerminar, 150); return; }
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(texto);
     if (!this.voz) this.elegir();
@@ -299,8 +369,8 @@ const Voz = {
     this.rec = new R();
     this.rec.lang = 'es-EC'; this.rec.interimResults = true; this.rec.continuous = false; this.rec.maxAlternatives = 1;
     this.final = '';
-    $('escTitulo').textContent = this.modo === 'confirmar' ? '¿Lo guardo? Diga «sí» o «no»' : 'Le escucho, Ingeniero';
-    $('sug').style.display = this.modo === 'confirmar' ? 'none' : '';
+    $('escTitulo').textContent = this.modo === 'confirmar' ? '¿Lo guardo? Diga «sí» o «no»' : this.modo === 'buscar' ? '¿Qué correo busca?' : 'Le escucho, Ingeniero';
+    $('sug').style.display = this.modo === 'orden' ? '' : 'none';
     $('parcial').innerHTML = '&nbsp;';
     $('escucha').classList.add('on');
     Sonido.escuchar();
@@ -333,7 +403,9 @@ const Voz = {
       this.cerrarPantalla();
       const t = this.final.trim();
       if (!t) { if (!this.huboError) toast('No le escuché. Toque el micrófono de nuevo.'); return; }
-      if (this.modo === 'confirmar') Conf.respuestaVoz(t); else Ordenes.procesar(t);
+      if (this.modo === 'confirmar') Conf.respuestaVoz(t);
+      else if (this.modo === 'buscar') Correo.buscar(t);
+      else Ordenes.procesar(t);
     };
     try { this.rec.start(); } catch (e) { this.cerrarPantalla(); Conf.manual('No se pudo iniciar el micrófono [' + e.message + ']. Dicte con el micrófono del teclado.'); }
   },
@@ -475,8 +547,26 @@ const Interprete = {
 const Ordenes = {
   procesar(texto) {
     const s = sinTilde(texto);
-    // consultas
-    if (/\b(que tengo|mi agenda|mi dia|resumen|como esta mi dia|que hay hoy)\b/.test(s)) { Sonido.entendido(); App.irA('hoy'); Habla.decir(App.resumenHablado()); return; }
+    const creando = /^(recuerdame|recordarme|anota|apunta|agrega|crea|nueva|nuevo|tarea|pagar|agenda|agendame)\b/.test(s);
+    // consultas de agenda: «¿qué tengo hoy / mañana / el viernes?»
+    if (!creando && /\b(que tengo|que hay|mi agenda|mi dia|resumen del dia|como esta mi dia|eventos)\b/.test(s) && !/\bcorreo/.test(s)) {
+      Sonido.entendido();
+      const r = Interprete.analizar(texto);
+      const f = r.fecha ? new Date(r.fecha.y, r.fecha.m, r.fecha.d) : null;
+      if (f && f.toDateString() !== new Date().toDateString()) { App.irA('calendario'); Calendario.irADia(f, true); }
+      else { App.irA('hoy'); Habla.decir(App.resumenHablado()); }
+      return;
+    }
+    // correo
+    if (!creando && /\b(correo|correos|emails?|mails?|gmail|bandeja)\b/.test(s)) {
+      const b = s.match(/\b(?:busca|buscar|buscame|encuentra|encontrar)\b(?: (?:el|los|un|unos|mis))? (?:correos?|mensajes?|emails?|mails?)(?: (?:de|del|de la|sobre|con|que digan?))? (.+)/);
+      if (b) { Sonido.entendido(); App.irA('correo'); Correo.buscar(b[1]); return; }
+      const l = s.match(/\b(?:lee|leer|leeme|lea)\b.*\bcorreos?\b(?: (?:de|del|de la) (.+))?/);
+      if (l) { Sonido.entendido(); App.irA('correo'); Correo.leerPor((l[1] || '').trim()); return; }
+      Sonido.entendido(); App.irA('correo');
+      Correo.alCargar = d => Habla.decir(Correo.resumenHablado(d));
+      return;
+    }
     // navegación
     const p = PESTANAS.find(x => new RegExp('\\b(abre|abrir|ir a|ve a|muestra|mostrar|pestana)\\b.*\\b' + sinTilde(x.n) + '\\b').test(s));
     if (p) { Sonido.toque(); App.irA(p.id); Habla.decir('Abriendo ' + p.n); return; }
@@ -589,6 +679,8 @@ const App = {
     $('mas').classList.remove('on');
     document.querySelectorAll('[data-p]').forEach(b => b.classList.toggle('on', b.dataset.p === id || (b.dataset.p === 'mas' && !DOCK.includes(id))));
     if (id === 'hoy') this.datos ? this.pintarHoy(this.datos) : this.esqueleto();
+    else if (id === 'correo') Correo.pintar();
+    else if (id === 'calendario') Calendario.pintar();
     else this.pintarProximamente(id);
     window.scrollTo({top: 0, behavior: 'smooth'});
   },
@@ -631,19 +723,19 @@ const App = {
     const ahora = Date.now(), prox = this.proximo();
 
     // Calendario (siempre primero)
-    let cal = '<section class="card g cal"><h2>Calendario de hoy <small>Google Calendar</small></h2>';
+    let cal = '<section class="card g cal"><h2>Calendario de hoy <button type="button" class="mini" onclick="App.irA(\'calendario\')">Ver calendario</button></h2>';
     if (!d.eventos.length) cal += '<p class="vacio">No tiene eventos hoy.</p>';
     d.eventos.forEach(e => {
       const enCurso = !e.todoDia && e.inicio <= ahora && e.fin > ahora;
       const esProx = prox && e.id === prox.id;
       const pasado = !e.todoDia && e.fin <= ahora;
       const falta = esProx ? faltaTexto(e.inicio - ahora) : '';
-      cal += '<div class="row' + (esProx || enCurso ? ' now' : '') + (pasado ? ' pasado' : '') + '"><span class="t">' + (e.todoDia ? 'Día' : hhmm(e.inicio)) + '</span>' +
+      cal += '<a class="row clic' + (esProx || enCurso ? ' now' : '') + (pasado ? ' pasado' : '') + '" href="' + esc(e.url || '#') + '" target="_blank" rel="noopener"><span class="t">' + (e.todoDia ? 'Día' : hhmm(e.inicio)) + '</span>' +
         '<span><b>' + esc(e.titulo) + '</b><br><span class="mut">' + esc([e.lugar, enCurso ? 'en curso' : falta ? 'en ' + falta : pasado ? 'hecho' : ''].filter(Boolean).join(' · ')) + '</span></span>' +
-        (esProx ? '<span class="r pill">Siguiente</span>' : enCurso ? '<span class="r pill">Ahora</span>' : '') + '</div>';
+        (esProx ? '<span class="r pill">Siguiente</span>' : enCurso ? '<span class="r pill">Ahora</span>' : '') + '</a>';
     });
     if (d.manana.length) {
-      cal += '<h3>Mañana</h3>' + d.manana.map(e => '<div class="row"><span class="t">' + (e.todoDia ? 'Día' : hhmm(e.inicio)) + '</span><span>' + esc(e.titulo) + '</span></div>').join('');
+      cal += '<h3>Mañana</h3>' + d.manana.map(e => '<a class="row clic" href="' + esc(e.url || '#') + '" target="_blank" rel="noopener"><span class="t">' + (e.todoDia ? 'Día' : hhmm(e.inicio)) + '</span><span>' + esc(e.titulo) + '</span></a>').join('');
     }
     cal += '</section>';
 
@@ -670,10 +762,10 @@ const App = {
     pag += '</section>';
 
     // Correo
-    let cor = '<section class="card g"><h2>Correo importante</h2>';
+    let cor = '<section class="card g"><h2>Correo importante <button type="button" class="mini" onclick="App.irA(\'correo\')">Ver correo</button></h2>';
     if (!d.correo.length) cor += '<p class="vacio">Nada importante sin leer.</p>';
     d.correo.forEach(c => {
-      cor += '<div class="row"><span><b>' + esc(c.de) + '</b><br><span class="mut">' + esc(c.asunto) + '</span></span><span class="r mut">' + horaOFecha(c.fecha) + '</span></div>';
+      cor += '<div class="row clic" role="button" tabindex="0" onclick="Correo.abrirDesdeHoy(\'' + esc(c.id) + '\')"><span><b>' + esc(c.de) + '</b><br><span class="mut">' + esc(c.asunto) + '</span></span><span class="r mut">' + horaOFecha(c.fecha) + '</span></div>';
     });
     cor += '</section>';
 
@@ -752,6 +844,277 @@ const App = {
   }
 };
 
+/* ======================= PESTAÑA CORREO (Gmail) ======================= */
+const FILTROS = [['bandeja', 'Bandeja'], ['noleidos', 'No leídos'], ['importantes', 'Importantes'], ['destacados', 'Destacados']];
+const Correo = {
+  filtro: 'bandeja', consulta: '', datos: null, hilo: null, selId: null, pedido: 0, alCargar: null,
+
+  pintar() {
+    $('vista').innerHTML =
+      '<section class="card g">' +
+        '<div class="resumen"><div class="cifras"><div><b id="cNo">–</b>Sin leer</div><div><b id="cImp">–</b>Importantes sin leer</div></div>' +
+        '<div class="botones"><button type="button" class="pri" onclick="Correo.buscarPorVoz()">' + ICONO_MIC + ' Buscar por voz</button>' +
+        '<a class="sec" id="cGmail" href="https://mail.google.com/" target="_blank" rel="noopener">Abrir Gmail</a></div></div>' +
+        '<div class="chips" id="cChips"></div>' +
+        '<form class="buscar" onsubmit="Correo.buscarTexto(event)"><input id="cBuscar" type="search" placeholder="Buscar en su correo (opcional)" aria-label="Buscar en su correo"></form>' +
+      '</section>' +
+      '<div class="dos"><section class="card g" id="cLista"></section>' +
+      '<section class="card g lector" id="cLector"><p class="vacio">Toque un correo para leerlo aquí.</p></section></div>';
+    this.pintarChips();
+    if (this.consulta) $('cBuscar').value = this.consulta;
+    this.cargar();
+    if (this.hilo) this.pintarLector();
+  },
+  pintarChips() {
+    const el = $('cChips'); if (!el) return;
+    el.innerHTML = FILTROS.map(f => '<button type="button" class="' + (this.filtro === f[0] ? 'on' : '') + '" onclick="Correo.filtrar(\'' + f[0] + '\')">' + f[1] + '</button>').join('') +
+      (this.filtro === 'buscar' ? '<button type="button" class="on" onclick="Correo.filtrar(\'bandeja\')">«' + esc(this.consulta) + '» ✕</button>' : '');
+  },
+  esqueleto() {
+    const sk = '<div class="sk"></div><div class="sk" style="width:70%"></div>';
+    return sk + sk + sk + sk;
+  },
+  cargar(mas) {
+    const n = ++this.pedido;
+    const inicio = mas && this.datos ? this.datos.inicio + 25 : 0;
+    if (!mas && $('cLista')) $('cLista').innerHTML = '<h2>' + this.titulo() + '</h2>' + this.esqueleto();
+    Srv().withSuccessHandler(d => {
+      if (n !== this.pedido) return;
+      if (mas && this.datos) { d.lista = this.datos.lista.concat(d.lista); }
+      this.datos = d;
+      if (App.vista === 'correo') this.pintarLista();
+      if (this.alCargar) { const f = this.alCargar; this.alCargar = null; f(d); }
+    }).withFailureHandler(e => { Sonido.error(); toast('No se pudo leer el correo: ' + e.message); })
+      .getCorreo(this.filtro, this.consulta, inicio);
+  },
+  titulo() {
+    return this.filtro === 'buscar' ? 'Resultados' : (FILTROS.find(f => f[0] === this.filtro) || FILTROS[0])[1];
+  },
+  pintarLista() {
+    const d = this.datos; if (!d || !$('cLista')) return;
+    $('cNo').textContent = d.noLeidos; $('cImp').textContent = d.importantes;
+    if (d.bandejaUrl) $('cGmail').href = d.bandejaUrl;
+    let h = '<h2>' + this.titulo() + ' <small>' + d.lista.length + (d.hayMas ? '+' : '') + '</small></h2>';
+    if (!d.lista.length) h += '<p class="vacio">No hay correos aquí.</p>';
+    d.lista.forEach(c => {
+      h += '<div class="mail clic' + (c.noLeido ? ' nl' : '') + (c.id === this.selId ? ' sel' : '') + '" role="button" tabindex="0" onclick="Correo.abrir(\'' + esc(c.id) + '\')" onkeydown="if(event.key===\'Enter\')this.click()">' +
+        '<span class="av" aria-hidden="true">' + esc((c.de || '?').trim().charAt(0).toUpperCase()) + '</span>' +
+        '<span class="cu"><span class="l1"><span>' + esc(c.de) + (c.cantidad > 1 ? ' <span class="mut">(' + c.cantidad + ')</span>' : '') + '</span>' +
+        (c.destacado ? '<span class="star" aria-label="Destacado">★</span>' : '') + '<small>' + horaOFecha(c.fecha) + '</small></span>' +
+        '<div class="as">' + esc(c.asunto) + '</div><div class="ex">' + esc(c.extracto) + '</div></span></div>';
+    });
+    if (d.hayMas) h += '<div style="text-align:center;margin-top:10px"><button type="button" class="sec" onclick="Correo.cargar(true)">Cargar más</button></div>';
+    $('cLista').innerHTML = h;
+  },
+  filtrar(f) { Sonido.toque(); this.filtro = f; if (f !== 'buscar') this.consulta = ''; if ($('cBuscar') && f !== 'buscar') $('cBuscar').value = ''; this.pintarChips(); this.cargar(); },
+  buscar(t) {
+    t = String(t || '').trim(); if (!t) return;
+    this.filtro = 'buscar'; this.consulta = t;
+    if (App.vista !== 'correo') App.irA('correo'); else { this.pintarChips(); this.cargar(); }
+    if ($('cBuscar')) $('cBuscar').value = t;
+    Habla.decir('Buscando correos sobre ' + t + '.');
+  },
+  buscarTexto(e) { e.preventDefault(); this.buscar($('cBuscar').value); },
+  buscarPorVoz() { Voz.escuchar('buscar'); },
+
+  abrir(id, leer) {
+    Sonido.toque();
+    this.selId = id;
+    document.querySelectorAll('.mail').forEach(m => m.classList.toggle('sel', m.getAttribute('onclick').includes("'" + id + "'")));
+    const L = $('cLector');
+    if (L) { L.classList.add('on'); L.innerHTML = '<div class="sk"></div><div class="sk" style="width:60%"></div><div class="sk"></div><div class="sk" style="width:80%"></div>'; }
+    Srv().withSuccessHandler(h => {
+      this.hilo = h;
+      const it = this.datos && this.datos.lista.find(x => x.id === id);
+      if (it && it.noLeido) { it.noLeido = false; if (this.datos.noLeidos > 0) this.datos.noLeidos--; this.pintarLista(); }
+      this.pintarLector();
+      if (leer) this.leer();
+    }).withFailureHandler(e => { Sonido.error(); toast(e.message); this.cerrar(); }).getHilo(id);
+  },
+  abrirDesdeHoy(id) { App.irA('correo'); this.abrir(id); },
+  pintarLector() {
+    const L = $('cLector'), h = this.hilo; if (!L || !h) return;
+    L.classList.add('on');
+    const ms = h.mensajes.slice(-3);
+    let html = '<button type="button" class="sec volver" onclick="Correo.cerrar()">‹ Volver</button>' +
+      '<h2>' + esc(h.asunto) + '</h2>' +
+      '<div class="acts"><a class="pri" href="' + esc(h.url) + '" target="_blank" rel="noopener" style="min-height:40px">Abrir en Gmail</a>' +
+      '<button type="button" class="sec" onclick="Correo.leer()">Leer en voz alta</button></div>' +
+      (h.mensajes.length > 3 ? '<p class="mut" style="font-size:12px;margin:10px 0 0">Se muestran los 3 últimos de ' + h.mensajes.length + ' mensajes.</p>' : '');
+    ms.forEach((m, i) => {
+      html += '<div class="msg"><div class="cab"><span><b>' + esc(m.de) + '</b> <span class="mut">' + esc(m.correo || '') + '</span></span><span class="mut">' + fechaLarga(m.fecha) + '</span></div>' +
+        '<iframe id="cMsg' + i + '" sandbox="allow-popups allow-popups-to-escape-sandbox" title="Contenido del correo"></iframe></div>';
+    });
+    L.innerHTML = html;
+    ms.forEach((m, i) => {
+      $('cMsg' + i).srcdoc = '<base target="_blank"><style>body{font-family:Manrope,Arial,sans-serif;font-size:14px;line-height:1.55;color:#0f2219;margin:14px;word-wrap:break-word}img{max-width:100%;height:auto}table{max-width:100%}</style>' + (m.html || esc(m.texto));
+    });
+  },
+  cerrar() { const L = $('cLector'); if (L) { L.classList.remove('on'); L.innerHTML = '<p class="vacio">Toque un correo para leerlo aquí.</p>'; } this.hilo = null; this.selId = null; speechSynthesis.cancel(); this.pintarLista(); },
+  leer() {
+    const h = this.hilo; if (!h) return;
+    const m = h.mensajes[h.mensajes.length - 1];
+    Habla.decir('Correo de ' + m.de + '. Asunto: ' + h.asunto + '. ' + m.texto.slice(0, 900), null, true);
+  },
+  leerPor(nombre) {
+    const hacer = d => {
+      const n = sinTilde(nombre || '');
+      const c = n ? d.lista.find(x => sinTilde(x.de + ' ' + x.asunto).includes(n)) : d.lista[0];
+      if (c) this.abrir(c.id, true);
+      else { Sonido.error(); Habla.decir('No encontré un correo reciente de ' + nombre + '.'); }
+    };
+    this.alCargar = hacer;
+  },
+  resumenHablado(d) {
+    const nl = d.lista.filter(c => c.noLeido).slice(0, 3);
+    let t = d.noLeidos === 0 ? 'No tiene correos sin leer en la bandeja. ' : 'Tiene ' + d.noLeidos + (d.noLeidos === 1 ? ' correo sin leer' : ' correos sin leer') + (d.importantes ? ', ' + d.importantes + ' importantes' : '') + '. ';
+    if (nl.length) t += 'Los más recientes: ' + nl.map(c => 'de ' + c.de + ', ' + c.asunto).join('; ') + '.';
+    return t;
+  }
+};
+
+/* ======================= PESTAÑA CALENDARIO ======================= */
+const Calendario = {
+  mes: null, dia: null, cals: null, eventos: [], pedido: 0, alCargar: null,
+  sel: JSON.parse(localStorage.getItem('dp_cals') || 'null'),
+
+  pintar() {
+    if (!this.mes) this.irAHoy(true);
+    $('vista').innerHTML =
+      '<div class="calmes"><section class="card g">' +
+        '<div class="mesnav"><h2 id="kMes"></h2><div class="bt">' +
+          '<button type="button" class="sec icono" aria-label="Mes anterior" onclick="Calendario.mover(-1)">‹</button>' +
+          '<button type="button" class="sec" onclick="Calendario.irAHoy()">Hoy</button>' +
+          '<button type="button" class="sec icono" aria-label="Mes siguiente" onclick="Calendario.mover(1)">›</button></div></div>' +
+        '<div class="chips" id="kCals"></div>' +
+        '<div class="semana"><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span></div>' +
+        '<div class="dias" id="kDias"></div>' +
+      '</section><section class="card g detalle" id="kDia"></section></div>';
+    this.pintarCals(); this.pintarMes(); this.pintarDia();
+    if (!this.cals) {
+      Srv().withSuccessHandler(c => {
+        this.cals = c;
+        const ids = c.map(x => x.id);
+        if (!this.sel || !this.sel.filter(id => ids.includes(id)).length) this.sel = c.filter(x => x.principal).map(x => x.id);
+        this.pintarCals(); this.cargar();
+      }).withFailureHandler(e => toast(e.message)).getCalendarios();
+    } else this.cargar();
+  },
+  rango() {
+    const ini = new Date(this.mes); ini.setDate(ini.getDate() - (ini.getDay() + 6) % 7);
+    const fin = new Date(ini); fin.setDate(fin.getDate() + 42);
+    return [ini, fin];
+  },
+  cargar() {
+    if (!this.sel) return;
+    const n = ++this.pedido, [ini, fin] = this.rango();
+    Srv().withSuccessHandler(ev => {
+      if (n !== this.pedido) return;
+      this.eventos = ev;
+      if (App.vista === 'calendario') { this.pintarMes(); this.pintarDia(); }
+      if (this.alCargar) { const f = this.alCargar; this.alCargar = null; f(); }
+    }).withFailureHandler(e => { Sonido.error(); toast('No se pudo leer el calendario: ' + e.message); })
+      .getAgenda(ini.getTime(), fin.getTime(), this.sel);
+  },
+  delDia(d) {
+    const a = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(), b = a + 86400000;
+    return this.eventos.filter(e => e.inicio < b && e.fin > a).sort((x, y) => (y.todoDia - x.todoDia) || (x.inicio - y.inicio));
+  },
+  colorDe(e) { return e.color || '#2b8a6e'; },
+  pintarCals() {
+    const el = $('kCals'); if (!el) return;
+    if (!this.cals) { el.innerHTML = '<span class="mut" style="font-size:12px">Cargando sus calendarios…</span>'; return; }
+    const todos = this.cals.length === this.sel.length;
+    el.innerHTML = this.cals.map((c, i) => '<button type="button" class="' + (this.sel.includes(c.id) ? 'on' : '') + '" onclick="Calendario.alternar(' + i + ')"><span class="punto" style="--c:' + esc(c.color) + '"></span>' + esc(c.nombre) + '</button>').join('') +
+      (this.cals.length > 1 ? '<button type="button" onclick="Calendario.todos()">' + (todos ? 'Solo personal' : 'Ver todos') + '</button>' : '');
+  },
+  alternar(i) {
+    Sonido.toque();
+    const id = this.cals[i].id;
+    if (this.sel.includes(id)) { if (this.sel.length === 1) return; this.sel = this.sel.filter(x => x !== id); }
+    else this.sel = this.sel.concat(id);
+    localStorage.setItem('dp_cals', JSON.stringify(this.sel));
+    this.pintarCals(); this.cargar();
+  },
+  todos() {
+    Sonido.toque();
+    this.sel = this.cals.length === this.sel.length ? this.cals.filter(x => x.principal).map(x => x.id) : this.cals.map(x => x.id);
+    localStorage.setItem('dp_cals', JSON.stringify(this.sel));
+    this.pintarCals(); this.cargar();
+  },
+  pintarMes() {
+    if (!$('kDias')) return;
+    $('kMes').textContent = MESES[this.mes.getMonth()].replace(/^./, c => c.toUpperCase()) + ' ' + this.mes.getFullYear();
+    const [ini] = this.rango(), hoy = new Date().toDateString(), sel = this.dia.toDateString();
+    let h = '';
+    for (let i = 0; i < 42; i++) {
+      const d = new Date(ini); d.setDate(ini.getDate() + i);
+      const evs = this.delDia(d);
+      h += '<button type="button" class="dia' + (d.getMonth() !== this.mes.getMonth() ? ' fuera' : '') + (d.toDateString() === hoy ? ' hoy' : '') + (d.toDateString() === sel ? ' sel' : '') + '"' +
+        ' onclick="Calendario.elegir(' + d.getTime() + ')" aria-label="' + DIAS[d.getDay()] + ' ' + d.getDate() + ', ' + evs.length + ' eventos">' +
+        '<span class="n">' + d.getDate() + '</span>' +
+        evs.slice(0, 3).map(e => '<span class="ev" style="--c:' + esc(this.colorDe(e)) + '">' + (e.todoDia ? '' : hhmm(e.inicio) + ' ') + esc(e.titulo) + '</span>').join('') +
+        (evs.length > 3 ? '<span class="mas3">+' + (evs.length - 3) + ' más</span>' : '') +
+        '<span class="pts">' + evs.slice(0, 4).map(e => '<span class="punto" style="--c:' + esc(this.colorDe(e)) + '"></span>').join('') + '</span>' +
+        '</button>';
+    }
+    $('kDias').innerHTML = h;
+  },
+  pintarDia() {
+    const el = $('kDia'); if (!el) return;
+    const d = this.dia, evs = this.delDia(d);
+    let h = '<h2>' + DIAS[d.getDay()].replace(/^./, c => c.toUpperCase()) + ' ' + d.getDate() + ' de ' + MESES[d.getMonth()] + '</h2>';
+    if (!evs.length) h += '<p class="vacio">Día libre. Diga «cita…» o «recuérdame…» para agregar algo.</p>';
+    evs.forEach(e => {
+      h += '<a class="row clic" href="' + esc(e.url) + '" target="_blank" rel="noopener"><span class="t">' + (e.todoDia ? 'Día' : hhmm(e.inicio)) + '</span>' +
+        '<span class="barra" style="--c:' + esc(this.colorDe(e)) + '"></span>' +
+        '<span><b>' + esc(e.titulo) + '</b><br><span class="mut">' + esc([e.todoDia ? 'Todo el día' : hhmm(e.inicio) + ' – ' + hhmm(e.fin), e.lugar, e.calNombre].filter(Boolean).join(' · ')) + '</span></span></a>';
+    });
+    h += '<div style="margin-top:14px"><button type="button" class="pri" onclick="Voz.escuchar()">' + ICONO_MIC + ' Agregar por voz</button></div>';
+    el.innerHTML = h;
+  },
+  elegir(ms) {
+    Sonido.toque();
+    const d = new Date(ms); this.dia = d;
+    if (d.getMonth() !== this.mes.getMonth() || d.getFullYear() !== this.mes.getFullYear()) { this.mes = new Date(d.getFullYear(), d.getMonth(), 1); this.pintarMes(); this.pintarDia(); this.cargar(); }
+    else { this.pintarMes(); this.pintarDia(); }
+    if (window.innerWidth <= 760) $('kDia').scrollIntoView({behavior: 'smooth', block: 'start'});
+  },
+  mover(n) {
+    Sonido.toque();
+    this.mes = new Date(this.mes.getFullYear(), this.mes.getMonth() + n, 1);
+    const h = new Date();
+    this.dia = (this.mes.getMonth() === h.getMonth() && this.mes.getFullYear() === h.getFullYear()) ? new Date(h.getFullYear(), h.getMonth(), h.getDate()) : new Date(this.mes);
+    this.pintarMes(); this.pintarDia(); this.cargar();
+  },
+  irAHoy(sinPintar) {
+    const h = new Date();
+    const cambiaMes = !this.mes || this.mes.getMonth() !== h.getMonth() || this.mes.getFullYear() !== h.getFullYear();
+    this.mes = new Date(h.getFullYear(), h.getMonth(), 1); this.dia = new Date(h.getFullYear(), h.getMonth(), h.getDate());
+    if (sinPintar) return;
+    Sonido.toque(); this.pintarMes(); this.pintarDia(); if (cambiaMes) this.cargar();
+  },
+  // usado por la voz: «¿qué tengo el viernes?»
+  irADia(f, hablar) {
+    this.dia = new Date(f.getFullYear(), f.getMonth(), f.getDate());
+    this.mes = new Date(f.getFullYear(), f.getMonth(), 1);
+    if (hablar) this.alCargar = () => Habla.decir(this.resumenDia(this.dia));
+    if (App.vista === 'calendario' && this.cals) { this.pintarMes(); this.pintarDia(); this.cargar(); }
+  },
+  resumenDia(d) {
+    const evs = this.delDia(d);
+    const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+    const dif = Math.round((d - hoy) / 86400000);
+    const cuando = dif === 1 ? 'Mañana' : dif === -1 ? 'Ayer' : 'El ' + DIAS[d.getDay()] + ' ' + d.getDate() + ' de ' + MESES[d.getMonth()];
+    if (!evs.length) return cuando + ' no tiene eventos.';
+    return cuando + ' tiene ' + evs.length + (evs.length === 1 ? ' evento: ' : ' eventos: ') +
+      evs.slice(0, 5).map(e => (e.todoDia ? '' : 'a las ' + hhmm(e.inicio) + ', ') + e.titulo).join('; ') + '.';
+  }
+};
+
+const ICONO_MIC = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+function fechaLarga(ms) { const f = new Date(ms); return DIAS[f.getDay()] + ' ' + f.getDate() + ' ' + MESES[f.getMonth()].slice(0, 3) + ', ' + hhmm(ms); }
+
 /* ======================= INICIO DE SESIÓN CON GOOGLE ======================= */
 const Auth = {
   token: localStorage.getItem('dp_tok'), esperando: [], listo: false,
@@ -763,9 +1126,10 @@ const Auth = {
     } catch (e) { return false; }
   },
   iniciar() {
+    if (!CFG.CLIENT_ID || !CFG.API_URL) { toast('Falta el archivo config.js con sus datos de conexión.'); return; }
     if (!(window.google && google.accounts && google.accounts.id)) { setTimeout(() => this.iniciar(), 150); return; }
     google.accounts.id.initialize({
-      client_id: CONFIG.CLIENT_ID, auto_select: true, cancel_on_tap_outside: false,
+      client_id: CFG.CLIENT_ID, auto_select: true, cancel_on_tap_outside: false,
       use_fedcm_for_prompt: true, itp_support: true,
       callback: r => this.recibir(r.credential)
     });
@@ -797,7 +1161,7 @@ const Auth = {
 /* ======================= CONEXIÓN CON EL SERVIDOR (Apps Script) ======================= */
 async function llamar(accion, args, reintento) {
   const token = await Auth.conToken();
-  const r = await fetch(CONFIG.API_URL, {method: 'POST', body: JSON.stringify({token, accion, args})});
+  const r = await fetch(CFG.API_URL, {method: 'POST', body: JSON.stringify({token, accion, args})});
   const j = await r.json();
   if (j.error === 'auth' && !reintento) { Auth.olvidar(); return llamar(accion, args, true); }
   if (!j.ok) throw new Error(j.error === 'auth' ? 'Su sesión no fue aceptada. Vuelva a iniciar sesión.' : (j.error || 'Error del servidor'));
@@ -810,7 +1174,7 @@ function Srv() {
     withSuccessHandler(f) { ok = f; return p; },
     withFailureHandler(f) { fallo = f; return p; }
   };
-  ['getHoy', 'guardar', 'marcarTarea', 'marcarPago'].forEach(n => {
+  ['getHoy', 'guardar', 'marcarTarea', 'marcarPago', 'getCorreo', 'getHilo', 'getCalendarios', 'getAgenda'].forEach(n => {
     p[n] = (...args) => llamar(n, args).then(ok).catch(e => fallo(e instanceof Error ? e : new Error(String(e))));
   });
   return p;
